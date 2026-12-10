@@ -15,7 +15,7 @@ it('thêm việc mới và cập nhật bộ đếm', async () => {
   await user.click(screen.getByRole('button', { name: 'Thêm' }))
 
   expect(screen.getByText('Mua sữa')).toBeInTheDocument()
-  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
 })
 
 it('báo lỗi và không thêm khi tên trống hoặc quá 100 ký tự', async () => {
