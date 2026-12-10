@@ -17,10 +17,26 @@
   margin-bottom: 1.25rem;
 }
 
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
 .field-group label {
   display: block;
   font-weight: 600;
-  margin-bottom: 0.4rem;
+}
+
+.char-count {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.char-count.over-limit {
+  color: #dc2626;
+  font-weight: 600;
 }
 
 .input-row {

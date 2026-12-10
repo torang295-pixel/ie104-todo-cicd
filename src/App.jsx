@@ -40,6 +40,7 @@ export default function App() {
 
   const visibleTasks = filterTasks(tasks, filter)
   const remaining = countRemaining(tasks)
+  const trimmedLength = title.trim().length
 
   return (
     <main className="todo-app">
@@ -47,7 +48,16 @@ export default function App() {
 
       <form className="todo-form" onSubmit={handleSubmit} noValidate>
         <div className="field-group">
-          <label htmlFor="task-title">Tên công việc</label>
+          <div className="label-row">
+            <label htmlFor="task-title">Tên công việc</label>
+            <span
+              className={
+                trimmedLength > 100 ? 'char-count over-limit' : 'char-count'
+              }
+            >
+              {trimmedLength}/100 ký tự
+            </span>
+          </div>
           <div className="input-row">
             <input
               id="task-title"
