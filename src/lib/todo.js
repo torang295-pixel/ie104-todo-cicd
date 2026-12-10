@@ -36,6 +36,10 @@ export function countRemaining(tasks) {
   return tasks.filter((task) => !task.done).length
 }
 
+export function clearCompleted(tasks) {
+  return tasks.filter((task) => !task.done)
+}
+
 export function loadTasks() {
   return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
 }
