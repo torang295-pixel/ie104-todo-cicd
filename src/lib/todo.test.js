@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  clearCompleted,
   countRemaining,
   createTask,
   filterTasks,
@@ -78,5 +79,17 @@ describe('countRemaining', () => {
       { id: '3', title: 'C', done: false },
     ]
     expect(countRemaining(tasks)).toBe(2)
+  })
+})
+
+describe('clearCompleted', () => {
+  it('xóa toàn bộ việc đã hoàn thành và giữ lại việc chưa xong', () => {
+    const tasks = [
+      { id: '1', title: 'Chưa xong', done: false },
+      { id: '2', title: 'Đã xong', done: true },
+    ]
+    expect(clearCompleted(tasks)).toEqual([
+      { id: '1', title: 'Chưa xong', done: false },
+    ])
   })
 })

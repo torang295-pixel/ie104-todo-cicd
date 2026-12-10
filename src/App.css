@@ -107,10 +107,30 @@
   color: #ffffff;
 }
 
+.toolbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .remaining {
   margin: 0;
   font-size: 0.95rem;
   color: #4b5563;
+}
+
+.clear-done-btn {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.clear-done-btn:hover {
+  background: #f3f4f6;
 }
 
 .task-list {

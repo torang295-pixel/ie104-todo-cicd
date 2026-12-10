@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
+  clearCompleted,
   countRemaining,
   createTask,
   filterTasks,
@@ -40,6 +41,7 @@ export default function App() {
 
   const visibleTasks = filterTasks(tasks, filter)
   const remaining = countRemaining(tasks)
+  const completedCount = tasks.length - remaining
   const trimmedLength = title.trim().length
 
   return (
@@ -93,7 +95,18 @@ export default function App() {
             </button>
           ))}
         </div>
-        <p className="remaining">Còn {remaining} việc</p>
+        <div className="toolbar-meta">
+          <p className="remaining">Còn {remaining} việc</p>
+          {completedCount > 0 && (
+            <button
+              type="button"
+              className="clear-done-btn"
+              onClick={() => setTasks((prev) => clearCompleted(prev))}
+            >
+              Xóa việc đã xong
+            </button>
+          )}
+        </div>
       </div>
 
       {visibleTasks.length === 0 ? (

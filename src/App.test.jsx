@@ -101,3 +101,25 @@ it('cập nhật bộ đếm ký tự trực tiếp khi nhập tên công việc
   await user.click(screen.getByRole('button', { name: 'Thêm' }))
   expect(screen.getByText('0/100 ký tự')).toBeInTheDocument()
 })
+
+it('xóa toàn bộ việc đã hoàn thành bằng nút Xóa việc đã xong', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  const input = screen.getByLabelText('Tên công việc')
+  const addButton = screen.getByRole('button', { name: 'Thêm' })
+
+  await user.type(input, 'Việc giữ lại')
+  await user.click(addButton)
+  await user.type(input, 'Việc hoàn thành')
+  await user.click(addButton)
+
+  await user.click(screen.getByRole('checkbox', { name: 'Việc hoàn thành' }))
+  await user.click(screen.getByRole('button', { name: 'Xóa việc đã xong' }))
+
+  expect(screen.getByText('Việc giữ lại')).toBeInTheDocument()
+  expect(screen.queryByText('Việc hoàn thành')).not.toBeInTheDocument()
+  expect(
+    screen.queryByRole('button', { name: 'Xóa việc đã xong' }),
+  ).not.toBeInTheDocument()
+})
