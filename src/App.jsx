@@ -86,27 +86,35 @@ export default function App() {
         <p className="remaining">Còn {remaining} việc</p>
       </div>
 
-      <ul className="task-list">
-        {visibleTasks.map((task) => (
-          <li key={task.id} className="task-item">
-            <label className={task.done ? 'task-label done' : 'task-label'}>
-              <input
-                type="checkbox"
-                checked={task.done}
-                onChange={() => setTasks((prev) => toggleTask(prev, task.id))}
-              />
-              <span>{task.title}</span>
-            </label>
-            <button
-              type="button"
-              className="delete-btn"
-              onClick={() => setTasks((prev) => removeTask(prev, task.id))}
-            >
-              Xóa
-            </button>
-          </li>
-        ))}
-      </ul>
+      {visibleTasks.length === 0 ? (
+        <p className="empty-state">
+          {tasks.length === 0
+            ? 'Chưa có công việc nào'
+            : 'Không có công việc nào trong mục này'}
+        </p>
+      ) : (
+        <ul className="task-list">
+          {visibleTasks.map((task) => (
+            <li key={task.id} className="task-item">
+              <label className={task.done ? 'task-label done' : 'task-label'}>
+                <input
+                  type="checkbox"
+                  checked={task.done}
+                  onChange={() => setTasks((prev) => toggleTask(prev, task.id))}
+                />
+                <span>{task.title}</span>
+              </label>
+              <button
+                type="button"
+                className="delete-btn"
+                onClick={() => setTasks((prev) => removeTask(prev, task.id))}
+              >
+                Xóa
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   )
 }
