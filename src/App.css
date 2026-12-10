@@ -138,3 +138,10 @@
 .delete-btn:hover {
   background: #fee2e2;
 }
+
+.empty-state {
+  margin: 1.5rem 0 0.5rem;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+}

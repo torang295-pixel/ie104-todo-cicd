@@ -72,3 +72,19 @@ it('lọc danh sách theo Tất cả, Chưa xong, Đã xong', async () => {
   expect(screen.getByText('Việc chưa xong')).toBeInTheDocument()
   expect(screen.getByText('Việc đã xong')).toBeInTheDocument()
 })
+
+it('hiển thị trạng thái trống khi chưa có việc hoặc bộ lọc không có kết quả', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  expect(screen.getByText('Chưa có công việc nào')).toBeInTheDocument()
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Đọc tài liệu')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  expect(screen.queryByText('Chưa có công việc nào')).not.toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Đã xong' }))
+  expect(
+    screen.getByText('Không có công việc nào trong mục này'),
+  ).toBeInTheDocument()
+})
