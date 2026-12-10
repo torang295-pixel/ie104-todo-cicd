@@ -88,3 +88,16 @@ it('hiển thị trạng thái trống khi chưa có việc hoặc bộ lọc kh
     screen.getByText('Không có công việc nào trong mục này'),
   ).toBeInTheDocument()
 })
+
+it('cập nhật bộ đếm ký tự trực tiếp khi nhập tên công việc', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  expect(screen.getByText('0/100 ký tự')).toBeInTheDocument()
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Mua sữa')
+  expect(screen.getByText('7/100 ký tự')).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  expect(screen.getByText('0/100 ký tự')).toBeInTheDocument()
+})
