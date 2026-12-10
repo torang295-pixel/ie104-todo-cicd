@@ -13,15 +13,15 @@ test('thêm, hoàn thành và lọc công việc trên trình duyệt thật', a
   await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check()
   await expect(page.getByText('Còn 1 việc')).toBeVisible()
 
-  await page.getByRole('button', { name: 'Chưa xong' }).click()
+  await page.getByRole('button', { name: 'Chưa xong', exact: true }).click()
   await expect(page.getByText('Ôn thi IE104')).toBeVisible()
   await expect(page.getByText('Nộp báo cáo')).toBeHidden()
 
-  await page.getByRole('button', { name: 'Đã xong' }).click()
+  await page.getByRole('button', { name: 'Đã xong', exact: true }).click()
   await expect(page.getByText('Nộp báo cáo')).toBeVisible()
   await expect(page.getByText('Ôn thi IE104')).toBeHidden()
 
-  await page.getByRole('button', { name: 'Tất cả' }).click()
+  await page.getByRole('button', { name: 'Tất cả', exact: true }).click()
   await expect(page.getByText('Nộp báo cáo')).toBeVisible()
   await expect(page.getByText('Ôn thi IE104')).toBeVisible()
 })
